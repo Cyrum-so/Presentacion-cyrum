@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrum Presentación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --void: #101010;
+            --asphalt: #1A1A1A;
+            --carbon: #242424;
+            --ash: #4A4A4A;
+            --bone: #D6D3CC;
+            --soft-white: #FBFBFA;
+            --red: #c0001a;
+            --dark-red: #A80016;
+        }
+
+        html,
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--void);
+            color: var(--soft-white);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* SLIDER */
+        .slider {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--void);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 100px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.7s ease;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Animate children on active */
+        .slide .anim {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .slide.active .anim {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.active .anim:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .slide.active .anim:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .slide.active .anim:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .slide.active .anim:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .slide.active .anim:nth-child(5) {
+            transition-delay: 0.5s;
+        }
+
+        .slide.active .anim:nth-child(6) {
+            transition-delay: 0.6s;
+        }
+
+        .slide-inner {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .slide-content {
+            flex: 1;
+        }
+
+        /* Image */
+        .slide-img-wrap {
+            width: 420px;
+            height: 480px;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: contrast(1.05) brightness(0.95);
+        }
+
+        .slide-img-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(ellipse at center, rgba(192, 0, 26, 0.15) 0%, transparent 70%);
+            z-index: 1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .slide-img-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to top, var(--void), transparent);
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* EXIT image special treatment */
+        .exit-img-wrap {
+            width: 340px;
+            height: 340px;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .exit-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .exit-img-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border: 1px solid var(--red);
+            border-radius: 4px;
+            z-index: 3;
+            animation: border-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes border-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            font-size: 320px;
+            font-weight: 800;
+            color: var(--carbon);
+            right: -60px;
+            bottom: -80px;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            letter-spacing: -10px;
+            opacity: 0.5;
+        }
+
+        .slide-inner,
+        .slide-content,
+        .anim,
+        .data-grid,
+        .needs-list,
+        .timeline,
+        .products-grid,
+        .comparison-table {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ash);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .nav-dot.active {
+            background: var(--red);
+            transform: scale(1.4);
+        }
+
+        .nav-arrows {
+            position: fixed;
+            bottom: 32px;
+            right: 60px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--ash);
+            background: transparent;
+            color: var(--bone);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--red);
+            color: var(--soft-white);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 44px;
+            left: 60px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ash);
+            letter-spacing: 3px;
+            z-index: 100;
+        }
+
+        /* Red accent line */
+        .accent-line {
+            width: 48px;
+            height: 3px;
+            background: var(--red);
+            margin-bottom: 28px;
+        }
+
+        .slide-number {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ash);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .slide-title {
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--soft-white);
+            line-height: 1.05;
+            margin-bottom: 28px;
+            letter-spacing: -1.5px;
+        }
+
+        .slide-title .red {
+            color: var(--red);
+        }
+
+        .slide-body {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--bone);
+            line-height: 1.8;
+            max-width: 620px;
+        }
+
+        .slide-body p+p {
+            margin-top: 14px;
+        }
+
+        /* Cover */
+        .cover-title {
+            font-size: 130px;
+            font-weight: 800;
+            color: var(--soft-white);
+            line-height: 0.95;
+            letter-spacing: -6px;
+            margin-bottom: 24px;
+        }
+
+        .cover-title .red {
+            color: var(--red);
+        }
+
+        .cover-sub {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--bone);
+            line-height: 1.6;
+            max-width: 500px;
+            margin-bottom: 48px;
+        }
+
+        .presenter {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ash);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Data grid */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 12px;
+        }
+
+        .data-point {
+            border-left: 3px solid var(--red);
+            padding-left: 20px;
+        }
+
+        .data-point .stat {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .data-point .desc {
+            font-size: 14px;
+            color: var(--bone);
+            line-height: 1.5;
+        }
+
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ash);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--carbon);
+        }
+
+        .comparison-table td {
+            font-size: 15px;
+            color: var(--bone);
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--carbon);
+        }
+
+        .comparison-table tr.highlight td {
+            color: var(--soft-white);
+            font-weight: 700;
+            background: rgba(192, 0, 26, 0.08);
+        }
+
+        .check {
+            color: var(--soft-white);
+            font-weight: 700;
+        }
+
+        .cross {
+            color: var(--ash);
+        }
+
+        .partial {
+            color: var(--bone);
+            font-size: 13px;
+        }
+
+        .table-note {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--red);
+            margin-top: 16px;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            border: 1px solid var(--carbon);
+            border-top: 3px solid var(--red);
+            padding: 28px;
+            background: var(--asphalt);
+        }
+
+        .product-name {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: var(--bone);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .product-status {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--ash);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 24px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--carbon);
+        }
+
+        .t-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ash);
+            flex-shrink: 0;
+        }
+
+        .t-dot.done {
+            background: var(--red);
+        }
+
+        .t-text {
+            font-size: 16px;
+            color: var(--bone);
+            flex: 1;
+        }
+
+        .timeline-item.done .t-text {
+            color: var(--soft-white);
+            font-weight: 700;
+        }
+
+        .t-check {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        /* Needs */
+        .needs-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .need-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 22px;
+            border-left: 3px solid var(--red);
+            background: var(--asphalt);
+        }
+
+        .need-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--red);
+            line-height: 1;
+            flex-shrink: 0;
+            width: 44px;
+        }
+
+        .need-text {
+            font-size: 15px;
+            color: var(--bone);
+            line-height: 1.6;
+        }
+
+        .need-text strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--soft-white);
+            margin-bottom: 4px;
+        }
+
+        /* Closing */
+        .closing-url {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--red);
+            margin-top: 36px;
+            display: block;
+        }
+
+        .closing-coming {
+            font-size: 13px;
+            color: var(--ash);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.5s ease;
+            z-index: 200;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">01 / 10</div>
+
+    <div class="slider" id="slider">
+
+        <!-- SLIDE 1 PORTADA -->
+        <div class="slide active" id="slide-0" style="padding:0;position:relative;">
+            <img src="recursos/image.png" alt="Manos robot y humano"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:0.35;transform:scaleX(-1);">
+            <div
+                style="position:absolute;inset:0;background:linear-gradient(to right, rgba(16,16,16,0.98) 45%, rgba(16,16,16,0.3) 100%);z-index:1;">
+            </div>
+            <div
+                style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%, rgba(192,0,26,0.12) 0%, transparent 60%);z-index:2;animation:pulse 4s ease-in-out infinite;">
+            </div>
+            <div class="slide-inner" style="position:relative;z-index:3;padding:80px 100px;">
+                <div class="slide-content">
+                    <div class="anim presenter">Cyrum 2026</div>
+                    <div class="anim cover-title">CY<span class="red">R</span>UM</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim cover-sub">Una nueva forma de construir software que parte del usuario, no de la
+                        tecnología.</div>
+                    <div class="anim presenter">BY: Ciro Muñoz</div>
+                </div>
+            </div>
+            <div class="watermark" style="z-index:2;">C</div>
+        </div>
+
+        <!-- SLIDE 2 EL PROBLEMA -->
+        <div class="slide" id="slide-1">
+            <div class="slide-inner">
+                <div class="slide-content">
+                    <div class="anim slide-number">01 El problema</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">El problema<br>no eres tú.</div>
+                    <div class="anim slide-body">
+                        <p>Las apps de hoy exigen que el usuario aprenda a usarlas antes de recibir algo a cambio.</p>
+                        <p>Casillas que llenar. Ajustes que nadie entiende. Tiempo perdido antes de empezar.</p>
+                        <p>Esto afecta a todo tipo de personas desde jóvenes hasta adultos mayores.</p>
+                    </div>
+                </div>
+                <div class="anim exit-img-wrap">
+                    <img src="recursos/Fromlife.jpg" alt="EXIT">
+                </div>
+            </div>
+            <div class="watermark">Y</div>
+        </div>
+
+        <!-- SLIDE 3 LA MAGNITUD -->
+        <div class="slide" id="slide-2">
+            <div class="slide-inner">
+                <div class="slide-content" style="max-width:100%">
+                    <div class="anim slide-number">02 La magnitud</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Un problema<br>que todos tienen.</div>
+                    <div class="anim data-grid">
+                        <div class="data-point">
+                            <div class="stat">2024</div>
+                            <div class="desc">Mint, la app de finanzas más usada del mundo, cerró. Millones de usuarios
+                                sin solución.</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="stat">2026</div>
+                            <div class="desc">OpenAI adquirió Hiro Finance para entrar al mercado de finanzas con IA. El
+                                problema es real.</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="stat">180%</div>
+                            <div class="desc">Crecimiento del mercado de IA en Latinoamérica. La audiencia existe y está
+                                lista.</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="stat">147%</div>
+                            <div class="desc">Penetración móvil en Colombia. El usuario está en el celular y busca algo
+                                diferente.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">R</div>
+        </div>
+
+        <!-- SLIDE 4 LA SOLUCIÓN -->
+        <div class="slide" id="slide-3">
+            <div class="slide-inner">
+                <div class="anim slide-img-wrap">
+                    <img src="recursos/image.png" alt="Manos robot y humano">
+                </div>
+                <div class="slide-content">
+                    <div class="anim slide-number">03 La solución</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Cyrum.</div>
+                    <div class="anim slide-body">
+                        <p>Un proyecto que crea apps que aprenden a entenderte.</p>
+                        <p>Sin casillas. Sin ajustes. Sin tiempo perdido aprendiendo.</p>
+                        <p>La interacción es completamente conversacional tú hablas, la app escucha, aprende y actúa.
+                        </p>
+                        <p>Funciona para cualquier tipo de persona.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">U</div>
+        </div>
+
+        <!-- SLIDE 5 CÓMO FUNCIONA -->
+        <div class="slide" id="slide-4">
+            <div class="slide-inner">
+                <div class="slide-content" style="max-width:100%">
+                    <div class="anim slide-number">04 Cómo funciona</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title" style="font-size:52px">Tú hablas.<br>La app escucha.<br><span
+                            class="red">Ella aprende. Tú usas.</span></div>
+                    <div class="anim slide-body" style="margin-top:28px;max-width:100%">
+                        <p>No hay menús que memorizar. No hay datos que ingresar manualmente.</p>
+                        <p>El usuario describe lo que necesita en lenguaje natural y la app lo entiende desde el primer
+                            momento.</p>
+                        <p>A medida que interactúa, la app aprende sus hábitos, sus patrones y sus preferencias sin
+                            pedírselos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">M</div>
+        </div>
+
+        <!-- SLIDE 6 COMPETIDORES -->
+        <div class="slide" id="slide-5">
+            <div class="slide-inner">
+                <div class="slide-content" style="max-width:100%">
+                    <div class="anim slide-number">05 Competidores</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Nadie está<br>haciendo esto todavía.</div>
+                    <div class="anim">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>App</th>
+                                    <th>Registra datos</th>
+                                    <th>Aprende del usuario</th>
+                                    <th>Conversacional</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>YNAB</td>
+                                    <td class="check">✓</td>
+                                    <td class="cross">✗</td>
+                                    <td class="cross">✗</td>
+                                </tr>
+                                <tr>
+                                    <td>Fintonic</td>
+                                    <td class="check">✓</td>
+                                    <td class="partial">Parcial</td>
+                                    <td class="cross">✗</td>
+                                </tr>
+                                <tr>
+                                    <td>Monely</td>
+                                    <td class="check">✓</td>
+                                    <td class="partial">Parcial</td>
+                                    <td class="partial">WhatsApp solo</td>
+                                </tr>
+                                <tr>
+                                    <td>Monarch Money</td>
+                                    <td class="check">✓</td>
+                                    <td class="partial">Parcial</td>
+                                    <td class="cross">✗</td>
+                                </tr>
+                                <tr class="highlight">
+                                    <td>Fobin Cyrum</td>
+                                    <td class="check">✓</td>
+                                    <td class="check">✓</td>
+                                    <td class="check">✓</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-note">Todos parten de la tecnología. Cyrum parte del usuario.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">C</div>
+        </div>
+
+        <!-- SLIDE 7 PRODUCTOS -->
+        <div class="slide" id="slide-6">
+            <div class="slide-inner">
+                <div class="slide-content">
+                    <div class="anim slide-number">06 Productos</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Dos productos.<br>Un mismo principio.</div>
+                    <div class="anim products-grid">
+                        <div class="product-card">
+                            <div class="product-name">Fobin</div>
+                            <div class="product-desc">Finanzas personales conversacionales. El usuario registra gastos,
+                                recibe análisis y toma decisiones hablando con la app. Sin hojas de cálculo. Sin
+                                categorías manuales.</div>
+                            <div class="product-status">En desarrollo</div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-name">Guwer</div>
+                            <div class="product-desc">Productividad personal conversacional. Mismo modelo aplicado a la
+                                gestión del tiempo y las tareas diarias.</div>
+                            <div class="product-status">En desarrollo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="anim slide-img-wrap">
+                    <img src="recursos/Blackphone.png" alt="Teléfono">
+                </div>
+            </div>
+            <div class="watermark">Y</div>
+        </div>
+
+        <!-- SLIDE 8 ESTADO ACTUAL -->
+        <div class="slide" id="slide-7">
+            <div class="slide-inner">
+                <div class="slide-content" style="max-width:100%">
+                    <div class="anim slide-number">07 Estado actual</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Dónde<br>estamos hoy.</div>
+                    <div class="anim timeline">
+                        <div class="timeline-item done">
+                            <div class="t-dot done"></div>
+                            <div class="t-text">Idea validada con investigación de mercado</div>
+                            <div class="t-check">✓</div>
+                        </div>
+                        <div class="timeline-item done">
+                            <div class="t-dot done"></div>
+                            <div class="t-text">Identidad de marca y comunicación en construcción</div>
+                            <div class="t-check">✓</div>
+                        </div>
+                        <div class="timeline-item done">
+                            <div class="t-dot done"></div>
+                            <div class="t-text">Comunidad en Instagram en crecimiento</div>
+                            <div class="t-check">✓</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="t-dot"></div>
+                            <div class="t-text">Desarrollo del primer MVP siguiente paso</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="t-dot"></div>
+                            <div class="t-text">Lanzamiento de Fobin meta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">R</div>
+        </div>
+
+        <!-- SLIDE 9 LO QUE NECESITAMOS -->
+        <div class="slide" id="slide-8">
+            <div class="slide-inner">
+                <div class="slide-content" style="max-width:100%">
+                    <div class="anim slide-number">08 Por qué estamos aquí</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Lo que<br>necesitamos.</div>
+                    <div class="anim needs-list">
+                        <div class="need-item">
+                            <div class="need-number">01</div>
+                            <div class="need-text"><strong>Estructurar la startup</strong>Acompañamiento para construir
+                                el proyecto correctamente desde el principio legal, organizacional y estratégicamente.
+                            </div>
+                        </div>
+                        <div class="need-item">
+                            <div class="need-number">02</div>
+                            <div class="need-text"><strong>Propiedad intelectual y patentes</strong>Orientación para
+                                proteger la idea y los productos antes de que el mercado se mueva.</div>
+                        </div>
+                        <div class="need-item">
+                            <div class="need-number">03</div>
+                            <div class="need-text"><strong>Desarrollo del primer MVP</strong>Apoyo técnico y estratégico
+                                para construir y lanzar la primera versión funcional de Fobin.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="watermark">U</div>
+        </div>
+
+        <!-- SLIDE 10 CIERRE -->
+        <div class="slide" id="slide-9">
+            <div class="slide-inner">
+                <div class="slide-content">
+                    <div class="anim slide-number">09 Cierre</div>
+                    <div class="anim accent-line"></div>
+                    <div class="anim slide-title">Construyamos<br>esto juntos.</div>
+                    <div class="anim slide-body">
+                        <p>Estoy buscando personas que vean el potencial de esta idea y quieran ser parte de lo que
+                            viene.</p>
+                        <p>No como espectadores. Como parte del origen de algo nuevo.</p>
+                    </div>
+                    <div class="anim">
+                        <span class="closing-url">cyrum.online</span>
+                        <div class="closing-coming">Fobin y Guwer próximamente</div>
+                    </div>
+                </div>
+                <div class="anim slide-img-wrap">
+                    <img src="recursos/image.png" alt="Manos robot y humano">
+                </div>
+            </div>
+            <div class="watermark">M</div>
+        </div>
+
+    </div>
+
+    <!-- Navigation dots -->
+    <div class="nav" id="nav"></div>
+
+    <!-- Arrow buttons -->
+    <div class="nav-arrows">
+        <button class="nav-btn" id="prevBtn">←</button>
+        <button class="nav-btn" id="nextBtn">→</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const nav = document.getElementById('nav');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        let current = 0;
+        const total = slides.length;
+
+        // Build dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goTo(i));
+            nav.appendChild(dot);
+        });
+
+        function updateNav() {
+            document.querySelectorAll('.nav-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === current);
+            });
+            progressBar.style.width = ((current + 1) / total * 100) + '%';
+            const num = String(current + 1).padStart(2, '0');
+            const tot = String(total).padStart(2, '0');
+            slideCounter.textContent = num + ' / ' + tot;
+        }
+
+        function goTo(index) {
+            slides[current].classList.remove('active');
+            current = Math.max(0, Math.min(index, total - 1));
+            slides[current].classList.add('active');
+            updateNav();
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+        });
+
+        updateNav();
+    </script>
+</body>
+
+</html>
